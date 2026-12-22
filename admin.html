@@ -1,7 +1,54 @@
 
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>ObiTournaments | Yönetici</title>
-<style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#080808;color:#f5f5f5;font:15px system-ui,Arial,sans-serif}main{max-width:1050px;margin:50px auto;padding:0 20px}h1{font-size:30px;letter-spacing:-1px}h2{font-size:20px}p,.muted{color:#aaa}.panel{background:#151515;border:1px solid #303030;border-radius:14px;padding:24px;margin-top:22px}input,select,textarea,button{font:inherit;border-radius:8px;padding:12px}input,select,textarea{display:block;width:100%;background:#090909;color:#fff;border:1px solid #444;margin:10px 0 15px}button{background:#f5f5f5;color:#111;border:0;font-weight:650;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.secondary{background:#292929;color:#eee}.actions{display:flex;gap:8px;flex-wrap:wrap}.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.hidden{display:none!important}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:850px}th,td{padding:13px 10px;text-align:left;border-bottom:1px solid #303030;vertical-align:middle}th{color:#aaa;font-size:12px}td{font-size:13px}.status{display:inline-block;border:1px solid #555;padding:5px 9px;border-radius:20px}.notice{min-height:22px;margin-top:12px}.danger{color:#ff9a9a}.ok{color:#a6e3b4}small{color:#999}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.wide{grid-column:1/-1}.tournament-actions{display:flex;gap:8px;flex-wrap:wrap}.tournament-actions button{padding:8px 10px;font-size:12px}@media(max-width:650px){.formgrid{grid-template-columns:1fr}main{margin:24px auto}.panel{padding:16px}}a{color:#ddd}.duplicate{display:inline-block;margin-top:5px;color:#ffbf80;font-weight:700;font-size:11px}.capacity{font-weight:750}.capacity.full{color:#ff9a9a}.danger-button{background:#5b1717;color:#fff}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 14px}.toolbar button{padding:9px 12px}.stats{color:#ddd;font-size:13px;line-height:1.7}</style></head>
+<style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#080808;color:#f5f5f5;font:15px system-ui,Arial,sans-serif}main{max-width:1050px;margin:50px auto;padding:0 20px}h1{font-size:30px;letter-spacing:-1px}h2{font-size:20px}p,.muted{color:#aaa}.panel{background:#151515;border:1px solid #303030;border-radius:14px;padding:24px;margin-top:22px}input,select,textarea,button{font:inherit;border-radius:8px;padding:12px}input,select,textarea{display:block;width:100%;background:#090909;color:#fff;border:1px solid #444;margin:10px 0 15px}button{background:#f5f5f5;color:#111;border:0;font-weight:650;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.secondary{background:#292929;color:#eee}.actions{display:flex;gap:8px;flex-wrap:wrap}.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.hidden{display:none!important}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:850px}th,td{padding:13px 10px;text-align:left;border-bottom:1px solid #303030;vertical-align:middle}th{color:#aaa;font-size:12px}td{font-size:13px}.status{display:inline-block;border:1px solid #555;padding:5px 9px;border-radius:20px}.notice{min-height:22px;margin-top:12px}.danger{color:#ff9a9a}.ok{color:#a6e3b4}small{color:#999}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.wide{grid-column:1/-1}.tournament-actions{display:flex;gap:8px;flex-wrap:wrap}.tournament-actions button{padding:8px 10px;font-size:12px}@media(max-width:650px){.formgrid{grid-template-columns:1fr}main{margin:24px auto}.panel{padding:16px}}a{color:#ddd}.duplicate{display:inline-block;margin-top:5px;color:#ffbf80;font-weight:700;font-size:11px}.capacity{font-weight:750}.capacity.full{color:#ff9a9a}.danger-button{background:#5b1717;color:#fff}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 14px}.toolbar button{padding:9px 12px}.stats{color:#ddd;font-size:13px;line-height:1.7}
+
+/* MOBILE RESPONSIVE LAYER — desktop layout is intentionally unchanged */
+@media (max-width: 760px) {
+  body { overflow-x: hidden; }
+  main { width: 100%; margin: 18px auto; padding: 0 12px; }
+  h1 { font-size: clamp(24px, 7vw, 30px); line-height: 1.15; }
+  h2 { font-size: 18px; }
+  .top { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .top > .actions { width: 100%; }
+  .panel { margin-top: 14px; padding: 15px; border-radius: 12px; }
+  .panel > .top { gap: 12px; }
+  #playerTournamentFilter { max-width: 100%; }
+  .actions { gap: 7px; }
+  .actions button, .toolbar button { min-height: 42px; }
+  .actions > button { flex: 1 1 auto; }
+  .tablewrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid #292929;
+    border-radius: 8px;
+  }
+  table { min-width: 760px; }
+  th, td { padding: 11px 9px; }
+  td { font-size: 12px; }
+  td .actions { min-width: 170px; }
+  td .actions button { padding: 9px 10px; font-size: 12px; }
+  .formgrid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .wide { grid-column: 1; }
+  input, select, textarea { min-height: 45px; font-size: 16px; }
+  textarea { min-height: 100px; }
+  #tournamentForm .actions { display: grid; grid-template-columns: 1fr; }
+  #tournamentForm .actions button { width: 100%; }
+  #logout { width: auto; }
+  .notice { overflow-wrap: anywhere; }
+}
+@media (max-width: 420px) {
+  main { padding: 0 10px; }
+  .panel { padding: 12px; }
+  .panel > .top > .actions { display: grid; grid-template-columns: 1fr; }
+  #deleteRejected, #refresh, #refreshTournaments { width: 100%; }
+  .stats { font-size: 12px; }
+}
+
+</style></head>
 <body><main><div class="top"><div><small>OBITOURNAMENTS / MANAGEMENT</small><h1>Yönetici Paneli</h1></div><button id="logout" class="secondary hidden">Çıkış yap</button></div>
 <section id="loginPanel" class="panel"><h2>Yönetici girişi</h2><p>Yalnızca yetkili hesaplar başvuruları görüntüleyebilir.</p><form id="loginForm"><label>E-posta<input id="email" type="email" autocomplete="username" required></label><label>Şifre<input id="password" type="password" autocomplete="current-password" required></label><button id="loginButton" type="submit">Giriş yap</button></form></section>
 <section id="dashboard" class="hidden"><div class="panel"><div class="top"><div><h2>Oyuncu başvuruları</h2><select id="playerTournamentFilter">
